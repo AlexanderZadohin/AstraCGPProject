@@ -1,0 +1,68 @@
+services:
+  cgp-a:
+    image: cgp-astra:6.5-3
+    build:
+      context: .
+      args:
+        BASE_IMAGE: registry.astralinux.ru/library/astra/ubi18:latest
+        CGP_DEB: CGatePro-Linux_6.5-3_amd64.deb
+    container_name: cgp-a
+    hostname: mail-a.astra.lab
+    environment:
+      TZ: Europe/Moscow
+      CGP_BASEDIR: /var/CommuniGate
+    volumes:
+      - ./data/cgp-a:/var/CommuniGate
+    ports:
+        - "8011:8010"
+        - "2525:25"
+        - "1143:143"
+        - "8101:8100"   # WebUser HTTP
+        - "9101:9100"   # WebUser HTTPS
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+    restart: unless-stopped
+
+  cgp-b:
+    image: cgp-astra:6.5-3
+    container_name: cgp-b
+    hostname: mail-b.astra.lab
+    environment:
+      TZ: Europe/Moscow
+      CGP_BASEDIR: /var/CommuniGate
+    volumes:
+      - ./data/cgp-b:/var/CommuniGate
+    ports:
+        - "8012:8010"
+        - "3525:25"
+        - "2143:143"
+        - "8102:8100"
+        - "9102:9100"   # WebUser HTTPS
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+    restart: unless-stopped
+
+  cgp-c:
+    image: cgp-astra:6.5-3
+    container_name: cgp-c
+    hostname: mail-c.astra.lab
+    environment:
+      TZ: Europe/Moscow
+      CGP_BASEDIR: /var/CommuniGate
+    volumes:
+      - ./data/cgp-c:/var/CommuniGate
+    ports:
+        - "8013:8010"
+        - "4525:25"
+        - "3143:143"
+        - "8103:8100"
+        - "9103:9100"
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+    restart: unless-stopped
